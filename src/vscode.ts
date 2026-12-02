@@ -36,7 +36,8 @@ export function findCliScript(executable: string): string {
     if (existsSync(launcher)) {
         const match = /%~dp0\.\.\\([^"]*cli\.js)/.exec(readFileSync(launcher, 'utf8'));
         if (match?.[1] !== undefined) {
-            return path.join(directory, match[1]);
+            // The launcher's path uses backslashes, which are no separators to path.join outside Windows
+            return path.join(directory, ...match[1].split('\\'));
         }
     }
     const candidates = [
