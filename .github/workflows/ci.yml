@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    uses: Florian-Noever/Florian-Noever/.github/workflows/npm-package-ci.yml@v1
+    with:
+      check-command: npm run check
+      test-command: npm test
+      test-matrix: '{"os": ["ubuntu-latest", "windows-latest"], "node-version": ["22", "24"]}'
+  automerge:
+    needs: package
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: Florian-Noever/Florian-Noever/.github/workflows/dependabot-automerge.yml@v1

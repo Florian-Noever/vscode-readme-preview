@@ -1,0 +1,62 @@
+{
+    "name": "vscode-readme-preview",
+    "version": "1.0.0",
+    "description": "Record the README preview GIF of a VS Code extension: a scenario drives an isolated VS Code, and ffmpeg turns the screencast into a looping GIF.",
+    "private": true,
+    "license": "MIT",
+    "author": "Florian Noever",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/Florian-Noever/vscode-readme-preview"
+    },
+    "bugs": {
+        "url": "https://github.com/Florian-Noever/vscode-readme-preview/issues"
+    },
+    "homepage": "https://github.com/Florian-Noever/vscode-readme-preview",
+    "keywords": [
+        "vscode",
+        "vscode-extension",
+        "readme",
+        "preview",
+        "gif",
+        "screencast"
+    ],
+    "type": "module",
+    "engines": {
+        "node": ">=22.18"
+    },
+    "bin": {
+        "vscode-readme-preview": "dist/cli.js"
+    },
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "files": [
+        "dist/**/*.js",
+        "dist/**/*.d.ts"
+    ],
+    "scripts": {
+        "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+        "check-types": "tsc --noEmit",
+        "lint": "eslint . --max-warnings 0",
+        "check": "npm run check-types && npm run lint",
+        "test": "vitest run",
+        "prepack": "npm run build"
+    },
+    "dependencies": {
+        "@vscode/test-electron": "^3.1.0",
+        "playwright-core": "^1.65.2"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@types/node": "^22.19.0",
+        "eslint": "^10.16.0",
+        "typescript": "~6.0.3",
+        "typescript-eslint": "^8.74.0",
+        "vitest": "^5.1.2"
+    }
+}
